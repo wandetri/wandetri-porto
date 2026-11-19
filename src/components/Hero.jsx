@@ -1,9 +1,9 @@
-import AbstractVfxBackground from './AbstractVfxBackground'
+import GrainHeroBackground from './GrainHeroBackground'
 
 function Hero() {
   return (
     <section className="hero" id="top">
-      <AbstractVfxBackground />
+      <GrainHeroBackground />
       <div className="hero-shade" />
       <div className="hero-copy">
         <p className="eyebrow">Interactive AR & VFX Creator · Indonesia</p>
