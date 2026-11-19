@@ -4,28 +4,43 @@ import MediaVideo from './MediaVideo'
 
 function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
+  const dialogRef = useRef(null)
 
   useEffect(() => {
     if (!project) return undefined
     const previousOverflow = document.body.style.overflow
+    const previousFocus = document.activeElement
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose()
+      if (event.key !== 'Tab') return
+      // Keep keyboard focus inside the dialog.
+      const focusable = [...dialogRef.current.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')]
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', handleKeyDown)
+      previousFocus?.focus?.()
     }
   }, [project, onClose])
 
   if (!project) return null
 
   return (
-    <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-title">
+    <div ref={dialogRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-title">
       <button ref={closeRef} className="modal-close" type="button" onClick={onClose}>Close ×</button>
       <div className="modal-layout">
         <div className="modal-film">

@@ -6,6 +6,7 @@ import CapCutVfxLibrary from './components/CapCutVfxLibrary'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
+import Highlights from './components/Highlights'
 import NotFound from './components/NotFound'
 import ProjectModal from './components/ProjectModal'
 import VideoGrid from './components/VideoGrid'
@@ -33,6 +34,7 @@ function Portfolio() {
 
       <main>
         <Hero />
+        <Highlights />
         <section className="section works-section" id="works">
           <div className="section-heading">
             <div>
