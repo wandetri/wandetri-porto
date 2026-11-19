@@ -1,17 +1,8 @@
 import { useEffect, useState } from 'react'
 import { GrainGradient } from '@paper-design/shaders-react'
 
-// Adapted from the 21st.dev "grain-gradient-hero-section" component.
-// Tuned to the site's palette and kept inside the hero (absolute, not fixed).
-const palette = {
-  colorBack: '#070707',
-  colors: ['#123a52', '#2d97b5', '#5b3fa8', '#e54832'],
-  softness: 0.8,
-  intensity: 0.35,
-  noise: 0.32,
-  shape: 'wave',
-}
-
+// Adapted from the 21st.dev "grain-gradient-hero-section" component,
+// used here as a bright, contained panel behind the hero phones.
 const useReducedMotion = () => {
   const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
 
@@ -25,18 +16,24 @@ const useReducedMotion = () => {
   return reduced
 }
 
-function GrainHeroBackground() {
+function GrainPanel({ className }) {
   const reducedMotion = useReducedMotion()
 
   return (
-    <div className="hero-grain" aria-hidden="true">
+    <div className={className} aria-hidden="true">
       <GrainGradient
-        {...palette}        speed={reducedMotion ? 0 : 0.45}
-        maxPixelCount={1920 * 1080}
+        colorBack="#ff5c9d"
+        colors={['#ffd23f', '#ff8a3d', '#a184ff', '#8fdcff']}
+        softness={0.85}
+        intensity={0.4}
+        noise={0.28}
+        shape="corners"
+        speed={reducedMotion ? 0 : 0.5}
+        maxPixelCount={1200 * 1200}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
       />
     </div>
   )
 }
 
-export default GrainHeroBackground
+export default GrainPanel

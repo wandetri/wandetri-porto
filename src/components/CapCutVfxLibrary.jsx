@@ -1,19 +1,22 @@
 import { capcutVfxItems } from '../data/effects'
-import CapCutVfxTile from './CapCutVfxTile'
+import LoopVideo from './LoopVideo'
 
 function CapCutVfxLibrary() {
   return (
-    <section className="section capcut-library" id="capcut-library">
-      <div className="library-heading">
+    <section className="p-section" id="capcut-library">
+      <div className="p-head">
         <div>
-          <p className="eyebrow">02 — CapCut VFX Creator Program</p>
-          <h2>CapCut VFX Library</h2>
+          <span className="p-chip p-chip--sky">02 · CapCut VFX Creator Program</span>
+          <h2>The VFX playground</h2>
         </div>
-        <p>{capcutVfxItems.length} effects selected from hundreds of VFX creations, interactive visuals, and motion experiments produced for the CapCut VFX Creator Program.</p>
+        <p>{capcutVfxItems.length} favourites from hundreds of CapCut effects — glitches, paper tears, particles and reveals. Hover to see what each one is.</p>
       </div>
-      <div className="capcut-vfx-grid">
+      <div className="p-vfx-grid">
         {capcutVfxItems.map((item) => (
-          <CapCutVfxTile item={item} key={item.id} />
+          <figure className="p-vfx" key={item.id}>
+            <LoopVideo src={item.video} poster={item.poster} label={`${item.title} — ${item.type} preview`} />
+            <figcaption>{item.title}</figcaption>
+          </figure>
         ))}
       </div>
     </section>

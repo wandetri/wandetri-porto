@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
-import EffectBadge from './EffectBadge'
-import MediaVideo from './MediaVideo'
+import LoopVideo from './LoopVideo'
+import { badgeIcon } from './VideoCard'
 
 function ProjectModal({ project, onClose }) {
   const closeRef = useRef(null)
@@ -40,30 +40,26 @@ function ProjectModal({ project, onClose }) {
   if (!project) return null
 
   return (
-    <div ref={dialogRef} className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-title">
-      <button ref={closeRef} className="modal-close" type="button" onClick={onClose}>Close ×</button>
-      <div className="modal-layout">
-        <div className="modal-film">
-          <MediaVideo src={project.video} poster={project.poster} className="modal-video" eager />
+    <div className="p-modal" onClick={(event) => event.target === event.currentTarget && onClose()}>
+      <div ref={dialogRef} className="p-modal-card" role="dialog" aria-modal="true" aria-labelledby="project-title">
+        <button ref={closeRef} className="p-btn p-btn--paper p-modal-close" type="button" onClick={onClose}>Close ✕</button>
+        <div className="p-modal-screen" style={{ background: project.tone }}>
+          <LoopVideo src={project.video} poster={project.poster} label={`${project.title} preview`} />
         </div>
-        <div className="modal-copy">
-          <p className="eyebrow">{project.platform} · Community Interactive Work</p>
+        <div className="p-modal-copy">
+          <span className="p-chip" style={{ background: project.tone }}>{project.platform}</span>
           <h2 id="project-title">{project.title}</h2>
-          <p className="modal-intro">{project.description}</p>
-          <div className="modal-tag-list" aria-label="Project tags">
+          <p>{project.description}</p>
+          <div className="p-effect-tags" aria-label="Project tags">
             {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
           </div>
           {project.badgeType && (
-            <div className="modal-recognition">
-              <EffectBadge
-                type={project.badgeType}
-                label={project.badgeLabel}
-                detail={project.badgeDetail}
-                expanded
-              />
+            <div className="p-modal-award">
+              <span aria-hidden="true">{badgeIcon[project.badgeType]}</span>
+              <div>{project.badgeDetail}</div>
             </div>
           )}
-          {project.note && <p className="modal-note"><span>Note</span>{project.note}</p>}
+          {project.note && <p className="p-modal-note">Note: {project.note}</p>}
         </div>
       </div>
     </div>

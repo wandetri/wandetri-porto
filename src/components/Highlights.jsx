@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Stats row (after 21st.dev "stats-bold") and platform marquee (after "marquee-01").
+// Stats cards (after 21st.dev "stats-bold") and a tilted platform marquee (after "marquee-01").
 const stats = [
-  { value: 8, label: 'Featured TikTok effects', detail: 'Games, quizzes & generators' },
-  { value: 2, label: 'Effect challenge wins', detail: 'Genshin Impact · Honkai: Star Rail' },
-  { value: 2, label: 'Brand commissions', detail: 'Tokopedia · TikTok Shop Indonesia' },
-  { value: 100, suffix: '+', label: 'CapCut VFX produced', detail: 'CapCut VFX Creator Program' },
+  { value: 8, label: 'TikTok effects', detail: 'Games, quizzes & generators', tone: 'var(--yellow)' },
+  { value: 2, label: 'Challenge wins', detail: 'Genshin Impact · Honkai: Star Rail', tone: 'var(--sky)' },
+  { value: 2, label: 'Brand commissions', detail: 'Tokopedia · TikTok Shop Indonesia', tone: 'var(--lime)' },
+  { value: 100, suffix: '+', label: 'CapCut VFX made', detail: 'CapCut VFX Creator Program', tone: 'var(--violet)' },
 ]
 
 const platforms = [
@@ -51,29 +51,24 @@ function CountUp({ value, suffix = '' }) {
 
 function Highlights() {
   return (
-    <section className="highlights" aria-label="Highlights">
-      <dl className="stats-row">
+    <>
+      <dl className="p-stats" aria-label="Highlights">
         {stats.map((stat) => (
-          <div className="stat" key={stat.label}>
+          <div className="p-stat" style={{ '--tone': stat.tone }} key={stat.label}>
             <dt>{stat.label}</dt>
-            <dd>
-              <strong><CountUp value={stat.value} suffix={stat.suffix} /></strong>
-              <span>{stat.detail}</span>
-            </dd>
+            <dd className="p-stat-number"><CountUp value={stat.value} suffix={stat.suffix} /></dd>
+            <dd className="p-stat-detail">{stat.detail}</dd>
           </div>
         ))}
       </dl>
-      <div className="platform-marquee">
-        <p className="eyebrow">Platforms & campaigns</p>
-        <div className="marquee-window">
-          <ul className="marquee-track">
-            {[...platforms, ...platforms].map((name, index) => (
-              <li key={`${name}-${index}`} aria-hidden={index >= platforms.length}>{name}</li>
-            ))}
-          </ul>
-        </div>
+      <div className="p-marquee" aria-label="Platforms and campaigns">
+        <ul>
+          {[...platforms, ...platforms].map((name, index) => (
+            <li key={`${name}-${index}`} aria-hidden={index >= platforms.length}>{name}</li>
+          ))}
+        </ul>
       </div>
-    </section>
+    </>
   )
 }
 

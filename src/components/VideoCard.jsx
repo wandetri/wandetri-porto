@@ -1,42 +1,33 @@
-import EffectBadge from './EffectBadge'
-import MediaVideo from './MediaVideo'
+import LoopVideo from './LoopVideo'
 
-// Cursor-following glow, after the 21st.dev "spotlight-card" component.
-const trackSpotlight = (event) => {
-  if (event.pointerType !== 'mouse') return
-  const card = event.currentTarget
-  const bounds = card.getBoundingClientRect()
-  card.style.setProperty('--spot-x', `${event.clientX - bounds.left}px`)
-  card.style.setProperty('--spot-y', `${event.clientY - bounds.top}px`)
-}
+export const badgeIcon = { winner: '🏆', commissioned: '🤝' }
 
-function VideoCard({ effect, index, onSelect }) {
+function VideoCard({ effect, index, tone, onSelect }) {
   return (
     <button
       type="button"
-      className={`video-card ${effect.badgeType ? 'has-badge' : ''}`}
-      onClick={() => onSelect(effect)}
-      onPointerMove={trackSpotlight}
-      style={{ '--delay': `${index * 45}ms` }}
-      aria-label={`View ${effect.title} project details`}
+      className="p-effect"
+      style={{ '--tone': tone }}
+      onClick={() => onSelect({ ...effect, tone })}
+      aria-label={`${effect.title} — view details`}
     >
-      <MediaVideo src={effect.video} poster={effect.poster} className="video-card-media" />
-      <span className="spotlight" aria-hidden="true" />
-      <span className="work-number">{String(index + 1).padStart(2, '0')}</span>
-      <EffectBadge
-        type={effect.badgeType}
-        label={effect.badgeLabel}
-        detail={effect.badgeDetail}
-      />
-      <span className="video-card-content">
-        <span className="work-meta">{effect.platform}</span>
+      <span className="p-effect-screen">
+        <LoopVideo src={effect.video} poster={effect.poster} label={`${effect.title} preview`} />
+        <span className="p-chip p-effect-num">{String(index + 1).padStart(2, '0')}</span>
+      </span>
+      {effect.badgeType && (
+        <span className={`p-chip ${effect.badgeType === 'winner' ? 'p-chip--yellow' : ''} p-effect-badge`} title={effect.badgeDetail}>
+          {badgeIcon[effect.badgeType]} {effect.badgeLabel}
+        </span>
+      )}
+      <span className="p-effect-body">
         <strong>{effect.title}</strong>
-        <span className="work-description">{effect.description}</span>
-        <span className="work-tags">
+        <span className="p-effect-desc">{effect.description}</span>
+        <span className="p-effect-tags">
           {effect.tags.map((tag) => <span key={tag}>{tag}</span>)}
         </span>
+        <span className="p-effect-cta">View details →</span>
       </span>
-      <span className="view-project">View details ↗</span>
     </button>
   )
 }
