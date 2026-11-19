@@ -6,10 +6,10 @@ import { GrainGradient } from '@paper-design/shaders-react'
 const palette = {
   colorBack: '#070707',
   colors: ['#123a52', '#2d97b5', '#5b3fa8', '#e54832'],
-  softness: 0.7,
-  intensity: 0.45,
+  softness: 0.8,
+  intensity: 0.35,
   noise: 0.32,
-  shape: 'corners',
+  shape: 'wave',
 }
 
 const useReducedMotion = () => {
@@ -31,8 +31,7 @@ function GrainHeroBackground() {
   return (
     <div className="hero-grain" aria-hidden="true">
       <GrainGradient
-        {...palette}
-        speed={reducedMotion ? 0 : 0.45}
+        {...palette}        speed={reducedMotion ? 0 : 0.45}
         maxPixelCount={1920 * 1080}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
       />
