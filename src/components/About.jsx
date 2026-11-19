@@ -9,7 +9,7 @@ function About() {
   return (
     <section className="section about" id="about">
       <div className="about-title">
-        <p className="eyebrow">About</p>
+        <p className="eyebrow">03 — About</p>
         <h2>Playful ideas.<br /><em>Crafted in real time.</em></h2>
       </div>
       <div className="about-copy">

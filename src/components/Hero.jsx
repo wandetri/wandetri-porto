@@ -17,8 +17,6 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="hero-index"><span>Real-time</span><span>VFX Systems</span></div>
-      <span className="scroll-mark">Scroll to explore ↓</span>
     </section>
   )
 }

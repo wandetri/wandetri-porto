@@ -38,10 +38,10 @@ function Portfolio() {
         <section className="section works-section" id="works">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">TikTok Effects · Community Interactive Works · 8 Selected Effects</p>
+              <p className="eyebrow">01 — TikTok Effects</p>
               <h2>Interactive Effects Showcase</h2>
             </div>
-            <p>8 community-facing interactive effects designed for TikTok, blending gameplay, storytelling, visual effects, and social sharing experiences.</p>
+            <p>Eight community-facing effects for TikTok — games, quizzes and generators that blend storytelling, real-time VFX and social sharing. Two won official effect challenges.</p>
           </div>
           <VideoGrid effects={effects} onSelect={setSelectedProject} />
         </section>

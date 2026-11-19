@@ -7,7 +7,7 @@ function Contact() {
   return (
     <section className="section contact" id="contact">
       <div className="contact-cta">
-        <p className="eyebrow">Contact · Commissions & collaborations</p>
+        <p className="eyebrow">04 — Commissions & collaborations</p>
         <h2>Let’s build an effect<br /><em>people want to share.</em></h2>
         <p>Branded AR filters, campaign mini-games, and CapCut VFX — from concept to a published effect.</p>
         <a className="button button-primary contact-button" href="mailto:hi@wandetri.com">Start a project <span aria-hidden="true">↗</span></a>
