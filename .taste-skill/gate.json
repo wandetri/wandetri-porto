@@ -1,16 +1,34 @@
 {
- "start": "2026-11-27T02:15:20.434Z",
- "round": 0,
+ "start": "2026-11-27T03:21:55.649Z",
+ "round": 2,
  "idle": 0,
  "errors": 0,
  "status": "pass",
  "history": [
   {
-   "at": "2026-11-27T02:57:53.763Z",
+   "at": "2026-11-27T03:32:02.584Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-27T03:37:24.241Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-27T03:39:30.973Z",
    "mode": "manual",
    "status": "pass",
    "fails": 0,
-   "round": 0,
+   "round": 2,
    "reused": false,
    "stopHookActive": false
   }
@@ -24,11 +42,15 @@
   "category": "Interactive AR effects and VFX for TikTok, CapCut and YouTube",
   "primary": "Request an effect",
   "rounds": 3,
-  "start": "2026-11-27T02:15:20.434Z",
+  "start": "2026-11-27T03:21:55.649Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "a5fda1fb1e59aa03",
+ "roundKey": "0e772c09562af1ca:01234d1f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "20f8b0164a1d534d",
  "page": "dist/index.html",
  "found": {
   "fails": [
@@ -100,18 +122,8 @@
   "warns": [
    {
     "check": "section-gaps",
-    "where": "main#top > section.hero.hero--film / section#platforms",
-    "msg": "179px between these sections, -40% against the median 298px",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
     "where": "section#brands / section#vfx",
-    "msg": "387px between these sections, +30% against the median 298px of gaps at a change of ground",
+    "msg": "305px between these sections, +27% against the median 240px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440,
@@ -240,30 +252,10 @@
     "from": "consistency"
    },
    {
-    "check": "orphan",
-    "where": "div.span-5 > dl.rows.brands > div.rows__row:nth-of-type(1) > dd \"For TikTok Go by Tokopedia. Catch festiv\"",
-    "msg": "its last line holds only \"out.\"",
-    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "nav-current",
     "where": "div#root > header.nav",
     "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "photo-repeat",
-    "where": "div.grid > a.card.card--open:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"showreel.jpg\"",
-    "msg": "the photograph showreel.jpg is shown 2 times on the page: a picture the visitor has already seen",
-    "fix": "show each photograph once: a different picture of what this section names, or none",
     "widths": [
      1440
     ],
@@ -290,19 +282,9 @@
     "from": "consistency"
    },
    {
-    "check": "cut-text",
-    "where": "h2#awards-h \"Two effect challenge wins\"",
-    "msg": "sits across the edge of a panel behind it (inside a held section or scroll scene, whose motion --quick does not check)",
-    "fix": "give the text room: no overflow clipping a line, no line past its box",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "no-visual",
     "where": "section#platforms \"Effects for TikTok, CapCut and YouTube\"",
-    "msg": "pictures, effects and mocks cover 17% of this section; a feature section needs a visual (about 25% or more)",
+    "msg": "pictures, effects and mocks cover 16% of this section; a feature section needs a visual (about 25% or more)",
     "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
     "widths": [
      390
@@ -330,19 +312,9 @@
     "from": "consistency"
    },
    {
-    "check": "button-styles",
-    "where": "div.hero-text.hero__in > div.hero__media.hero__fill > div.hero__over > button.ly-play \"Play the showreel\"",
-    "msg": "on the phone 2 buttons run the full width of their column, but  \"Play the showreel\" is 223px of 318px: one action in two sizes",
-    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "photo-set",
-    "where": "div.grid > a.card.card--open:nth-of-type(2) > div.frame.frame--photo > img.frame__img \"genshin-twin-360.jpg\"",
-    "msg": "10 photographs in more than one look: lightness from 0.16 to 0.77; warm and cool photographs mixed (b* -9 to +19); the odd one out is genshin-twin-360.jpg",
+    "where": "div.wrap > div.grid.awards > a.frame.frame--photo:nth-of-type(1) > img.frame__img \"genshin-reaction-quiz-360.jpg\"",
+    "msg": "10 photographs in more than one look: lightness from 0.16 to 0.62; warm and cool photographs mixed (b* -8 to +19); the odd one out is genshin-reaction-quiz-360.jpg",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -350,10 +322,10 @@
     "from": "consistency"
    },
    {
-    "check": "photo-repeat",
-    "where": "div.grid > a.card.card--open:nth-of-type(1) > div.frame.frame--photo > img.frame__img \"cake-language.jpg\"",
-    "msg": "the photograph cake-language.jpg is shown 2 times on the page: a picture the visitor has already seen",
-    "fix": "show each photograph once: a different picture of what this section names, or none",
+    "check": "orphan",
+    "where": "div.grid > div.span-2.footer__col:nth-of-type(4) > ul > li:nth-of-type(2) \"From Board Game Frustration to an iOS Ap\"",
+    "msg": "its last line holds only \"App\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
     "widths": [
      390
     ],
@@ -362,8 +334,8 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 108,
-   "layout": 4
+   "consistency": 109,
+   "layout": 3
   }
  },
  "open": [],
@@ -437,6 +409,6 @@
    "reason": "The same gallery of four different TikTok effects at 390, names only on a phone; each card a different real capture of the client's work."
   }
  ],
- "warnCount": 26,
- "at": "2026-11-27T02:57:53.764Z"
+ "warnCount": 21,
+ "at": "2026-11-27T03:39:30.974Z"
 }

@@ -17,12 +17,13 @@ import { blogArticles } from './generated/blogArticles'
 /*
   tasteskill 2.5.1 build: the plan.
   1. kind: gaming (page type software, site-kind gaming); the client's own effect captures are its in-engine footage.
-  2. deal: hero film (re-dealt from photo: no 1920px photograph, only 9:16 captures and a cut showreel) · palette
+  2. deal: hero product (photo, then film, re-dealt: no 1920px photograph; the film's boxed words read as a dialog,
+     so the client asked for another hero) with key art composed from five captures · palette
      plum-black-pink (a near-black ground and a hot pink accent, the night-mode look of the fandom and game
-     communities these effects are made for) · type sora · radius soft · ground sand · nav-mega · footer-dark ·
+     communities these effects are made for) · type epilogue (sora and archivo failed hero-lines at 390) · radius soft · ground sand · nav-mega · footer-dark ·
      close-type · rhythm dark-band · buttons solid · mark wordmark · effect grain-gradient (named by the client;
      the deal printed gradient-mesh) · moment liquid-type (one moment: seven sections).
-  screens: hero 1 (film) · platforms 1 (the effect, in the one [data-visual] frame) · effects 1 · awards 1
+  screens: hero 1 (key art) · platforms 1 (the effect, in the one [data-visual] frame) · effects 1 · awards 1
   (liquid-type statement) · brands 1 · vfx 1 (the dark band, on the inverse ground) · footer.closing 1.
 */
 
@@ -93,7 +94,7 @@ export function Portfolio() {
             <div className="section-head section-head--row">
               <div>
                 <h2 id="effects-h">TikTok effects for fan communities</h2>
-                <p>Generators and games people film themselves with. Hover to play a capture.</p>
+                <p>Generators and games people film themselves with.</p>
               </div>
             </div>
             <VideoGrid effects={community} onSelect={setSelectedProject} />

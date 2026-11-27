@@ -3,9 +3,19 @@
 /* React's mount point stays out of the layout, so the page reads as body > header.nav, main, footer.closing. */
 #root:has(> header.nav) { display: contents; }
 
+/* The hero's key art: the kit bleeds a <picture> stage; its image fills the stage like a bare <img> would. */
+@media (max-width: 639px) {
+  /* on a phone the key art takes what the words leave of the first screen (as the kit does for a cut-out) */
+  .hero--product .hero__stage:has(> picture) { flex: 1 1 auto; aspect-ratio: auto; min-height: 240px; }
+}
+.hero__stage > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--ly-pos, 50% 50%); }
+
 /* Screens per section (layout-v4.md: --h one or two; the tablet's own count where the stack runs longer). */
 #platforms, #effects, #awards, #brands, #vfx { --h: 1; }
 @media (min-width: 640px) and (max-width: 1023px) { #effects { --h: 2; } }
+/* the hero's key art runs to the fold, so the first section takes the air the hero's foot would have given */
+@media (min-width: 1024px) { #platforms { --padt: 184px; } }
+@media (min-width: 1280px) { #brands { --padt: 208px; } }
 
 /* The captures: 9:16 phone recordings, a still frame with the clip over it while it plays. */
 .capture { --ratio: 133.33%; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
