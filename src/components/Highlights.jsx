@@ -1,74 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
+import { CaptureFrame } from './VideoCard'
 
-// Stats cards (after 21st.dev "stats-bold") and a tilted platform marquee (after "marquee-01").
-const stats = [
-  { value: 8, label: 'TikTok effects', detail: 'Games, quizzes & generators', tone: 'var(--yellow)' },
-  { value: 2, label: 'Challenge wins', detail: 'Genshin Impact · Honkai: Star Rail', tone: 'var(--sky)' },
-  { value: 2, label: 'Brand commissions', detail: 'Tokopedia · TikTok Shop Indonesia', tone: 'var(--lime)' },
-  { value: 100, suffix: '+', label: 'CapCut VFX made', detail: 'CapCut VFX Creator Program', tone: 'var(--violet)' },
-]
-
-const platforms = [
-  'TikTok Effect House',
-  'CapCut',
-  'YouTube Effect Maker',
-  'Genshin Impact',
-  'Honkai: Star Rail',
-  'Tokopedia',
-  'TikTok Shop Indonesia',
-]
-
-function CountUp({ value, suffix = '' }) {
-  const ref = useRef(null)
-  const [shown, setShown] = useState(value)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    let frame
-    setShown(0)
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      const start = performance.now()
-      const tick = (now) => {
-        const progress = Math.min(1, (now - start) / 1100)
-        setShown(Math.round(value * (1 - (1 - progress) ** 3)))
-        if (progress < 1) frame = requestAnimationFrame(tick)
-      }
-      frame = requestAnimationFrame(tick)
-    }, { threshold: 0.6 })
-
-    observer.observe(ref.current)
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-    }
-  }, [value])
-
-  return <span ref={ref} aria-label={`${value}${suffix}`}>{shown}{suffix}</span>
+const places = {
+  2: { place: '1st place', challenge: 'TikTok Effect House × Genshin Impact Challenge' },
+  6: { place: '2nd place', challenge: 'Honkai: Star Rail Effect Challenge' },
 }
 
-function Highlights() {
+// The awards statement: the dealt moment (liquid-type) on its headline, the two winning effects under it.
+function Highlights({ winners, onSelect }) {
   return (
-    <>
-      <dl className="p-stats" aria-label="Highlights">
-        {stats.map((stat) => (
-          <div className="p-stat" style={{ '--tone': stat.tone }} key={stat.label}>
-            <dt>{stat.label}</dt>
-            <dd className="p-stat-number"><CountUp value={stat.value} suffix={stat.suffix} /></dd>
-            <dd className="p-stat-detail">{stat.detail}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="p-marquee" aria-label="Platforms and campaigns">
-        <ul>
-          {[...platforms, ...platforms].map((name, index) => (
-            <li key={`${name}-${index}`} aria-hidden={index >= platforms.length}>{name}</li>
-          ))}
-        </ul>
+    <section className="section statement" id="awards" data-moment="liquid-type" aria-labelledby="awards-h">
+      <div className="wrap">
+        <h2 id="awards-h" className="mo-lt__type awards__title">Two effect challenge wins</h2>
+        <div className="grid awards">
+          {winners.map((effect) => [
+            <CaptureFrame effect={effect} onSelect={onSelect} className="span-3 award__frame" key={`frame-${effect.id}`} />,
+            <div className="span-3 award__text" key={`text-${effect.id}`}>
+              <p className="t-stat">{places[effect.id].place}</p>
+              <p>{places[effect.id].challenge}, with {effect.title}.</p>
+            </div>,
+          ])}
+        </div>
       </div>
-    </>
+    </section>
   )
 }
 

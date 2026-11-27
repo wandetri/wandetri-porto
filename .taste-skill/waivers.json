@@ -1,0 +1,6 @@
+[
+  { "check": "copy-headings", "target": "Cake Language", "reason": "Each card heading is the effect's own published name on TikTok (Cake Language, Gif with Billy, Hidden Maze): the product itself, named as the client names it." },
+  { "check": "card-layout", "target": "Cake Language Turns your name", "reason": "A gallery of four different TikTok effects at 1440: each card holds a different real capture of the client's work; one card form keeps the gallery readable." },
+  { "check": "card-layout", "target": "div.grid \"Cake Language\"", "reason": "The same gallery of four different TikTok effects at 390, names only on a phone; each card a different real capture of the client's work." },
+  { "check": "card-layout", "target": "section#vfx > div.wrap > div.wall", "reason": "The CapCut library is a picture wall (layout-v4.md .wall, gap 2px) of 24 different real templates, not a row of feature cards." }
+]

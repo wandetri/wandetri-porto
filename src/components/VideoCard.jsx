@@ -1,34 +1,45 @@
-import LoopVideo from './LoopVideo'
+import LoopVideo, { useHoverPlay } from './LoopVideo'
 
-export const badgeIcon = { winner: '🏆', commissioned: '🤝' }
+const playCue = (
+  <span className="play-cue" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor" /></svg></span>
+)
 
-function VideoCard({ effect, index, tone, onSelect }) {
+const captureAlt = (effect) => `${effect.title} running in the TikTok camera`
+
+// A linked capture on its own (awards, brands): the frame is the link; a click opens the clip dialog.
+export function CaptureFrame({ effect, onSelect, className = 'span-3' }) {
+  const { ref, handlers } = useHoverPlay()
+  const open = (event) => {
+    event.preventDefault()
+    onSelect(effect)
+  }
   return (
-    <button
-      type="button"
-      className="p-effect"
-      style={{ '--tone': tone }}
-      onClick={() => onSelect({ ...effect, tone })}
-      aria-label={`${effect.title} — view details`}
-    >
-      <span className="p-effect-screen">
-        <LoopVideo src={effect.video} poster={effect.poster} label={`${effect.title} preview`} />
-        <span className="p-chip p-effect-num">{String(index + 1).padStart(2, '0')}</span>
-      </span>
-      {effect.badgeType && (
-        <span className={`p-chip ${effect.badgeType === 'winner' ? 'p-chip--yellow' : ''} p-effect-badge`} title={effect.badgeDetail}>
-          {badgeIcon[effect.badgeType]} {effect.badgeLabel}
-        </span>
-      )}
-      <span className="p-effect-body">
-        <strong>{effect.title}</strong>
-        <span className="p-effect-desc">{effect.description}</span>
-        <span className="p-effect-tags">
-          {effect.tags.map((tag) => <span key={tag}>{tag}</span>)}
-        </span>
-        <span className="p-effect-cta">View details →</span>
-      </span>
-    </button>
+    <a className={`frame frame--photo capture m-zoom ${className}`} href={effect.video} onClick={open} aria-label={`Play ${effect.title}`} {...handlers}>
+      <LoopVideo videoRef={ref} src={effect.video} poster={effect.poster} alt={captureAlt(effect)} />
+      {playCue}
+    </a>
+  )
+}
+
+// An open card (cards.md): the capture as its picture, the name and one line under it. The card links to
+// the clip itself; a click opens the clip with its details in the project dialog instead.
+function VideoCard({ effect, onSelect, className = 'span-3' }) {
+  const { ref, handlers } = useHoverPlay()
+
+  const open = (event) => {
+    event.preventDefault()
+    onSelect(effect)
+  }
+
+  return (
+    <a className={`card card--open effect-card ${className}`} href={effect.video} onClick={open} {...handlers}>
+      <div className="frame frame--photo capture">
+        <LoopVideo videoRef={ref} src={effect.video} poster={effect.poster} alt={captureAlt(effect)} />
+        {playCue}
+      </div>
+      <h3>{effect.title}</h3>
+      <p>{effect.blurb}</p>
+    </a>
   )
 }
 

@@ -2,6 +2,8 @@ export const effects = [
   {
     id: 1,
     title: 'Cake Language',
+    group: 'community',
+    blurb: 'Turns your name into a cake you can share.',
     platform: 'TikTok Effect',
     description: 'Discover your cake based on your name.',
     tags: ['Name Generator', 'Interactive', 'Social Sharing'],
@@ -15,6 +17,8 @@ export const effects = [
   {
     id: 2,
     title: 'Genshin Reaction Quiz',
+    group: 'winner',
+    blurb: 'Pick the element that sets off each reaction.',
     platform: 'TikTok Effect',
     description: 'Choose the correct element to trigger powerful reactions.',
     tags: ['Quiz Game', 'Element Reaction', 'Interactive'],
@@ -28,6 +32,8 @@ export const effects = [
   {
     id: 3,
     title: 'Genshin Twin',
+    group: 'community',
+    blurb: 'Finds your Teyvat twin from your birthday.',
     platform: 'TikTok Effect',
     description: 'Find your Teyvat twin through your birthday.',
     tags: ['Birthday Generator', 'Character Match', 'Fandom'],
@@ -41,6 +47,8 @@ export const effects = [
   {
     id: 4,
     title: 'Gif with Billy',
+    group: 'community',
+    blurb: 'Puts you in a kuru-kuru dance with Billy.',
     platform: 'TikTok Effect',
     description: 'Kuru-kuru with Billy.',
     tags: ['Character FX', 'Animation', 'Community'],
@@ -54,6 +62,8 @@ export const effects = [
   {
     id: 5,
     title: 'Hidden Maze',
+    group: 'community',
+    blurb: 'Memorise the path, then walk out of the maze.',
     platform: 'TikTok Effect',
     description: 'Memorize the path and find your way out.',
     tags: ['Memory Game', 'Maze', 'Interactive'],
@@ -67,6 +77,8 @@ export const effects = [
   {
     id: 6,
     title: 'My HSR Valentine',
+    group: 'winner',
+    blurb: 'Draws your valentine from the Honkai: Star Rail cast.',
     platform: 'TikTok Effect',
     description: 'Discover your Valentine in the Honkai: Star Rail universe.',
     tags: ['Randomizer', 'Particle FX', 'Character Match'],
@@ -80,6 +92,8 @@ export const effects = [
   {
     id: 7,
     title: 'Pesta Rasa Akhir Tahun',
+    group: 'commission',
+    blurb: 'Catch festive dishes before the timer runs out.',
     platform: 'TikTok Effect',
     description: 'Catch and enjoy festive dishes before time runs out.',
     tags: ['Food Game', 'Campaign', 'Interactive'],
@@ -93,6 +107,8 @@ export const effects = [
   {
     id: 8,
     title: 'Love Life Meter',
+    group: 'commission',
+    blurb: 'A meter that reads how much you love your life.',
     platform: 'TikTok Effect',
     description: 'How much do you really love your life?',
     tags: ['Social Effect', 'Meter', 'TikTok Shop'],

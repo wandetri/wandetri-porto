@@ -9,7 +9,9 @@ const siteUrl = 'https://wandetri.com'
 const articles = await loadArticles(root)
 const homeHtml = await readFile(join(dist, 'index.html'), 'utf8')
 // Blog pages add their own canonical/social tags, so drop the homepage-only block.
-const template = homeHtml.replace(/\s*<!-- home-meta:start -->[\s\S]*?<!-- home-meta:end -->/, '')
+const template = homeHtml
+  .replace(/\s*<!-- home-meta:start -->[\s\S]*?<!-- home-meta:end -->/, '')
+  .replace(/\s*<!-- kit-head:start[\s\S]*?<!-- kit-head:end -->/, '')
 
 const escapeAttribute = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -106,9 +108,11 @@ for (const article of articles) {
 
 // Static snapshot of the homepage so crawlers and link previews see real content
 // before JavaScript runs. React replaces it on load (see src/main.jsx).
-const { effects, capcutVfxItems } = await import(pathToFileURL(join(root, 'src', 'data', 'effects.js')).href)
-const homeSnapshot = `<main><h1>Wande Tricada — Interactive AR &amp; VFX Creator</h1><p>Creating AR effects, VFX systems, and playful interactive visuals for TikTok Effect House, YouTube Effect Maker, and CapCut.</p><section><h2>Interactive Effects Showcase</h2><ul>${effects.map((effect) => `<li><strong>${escapeAttribute(effect.title)}</strong> (${escapeAttribute(effect.platform)}) — ${escapeAttribute(effect.description)}${effect.badgeDetail ? ` ${escapeAttribute(effect.badgeDetail)}.` : ''}</li>`).join('')}</ul></section><section><h2>CapCut VFX Library</h2><p>${capcutVfxItems.map((item) => escapeAttribute(item.title)).join(', ')}.</p></section><p><a href="/blog/">Blog</a> · <a href="mailto:hi@wandetri.com">hi@wandetri.com</a></p></main>`
-await writeFile(join(dist, 'index.html'), homeHtml.replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`))
+const { renderHome } = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href)
+const homeSnapshot = renderHome()
+await writeFile(join(dist, 'index.html'), homeHtml
+  .replace(/\s*<!-- blog-head:start -->[\s\S]*?<!-- blog-head:end -->/, '')
+  .replace('<div id="root"></div>', `<div id="root" data-prerendered="home">${homeSnapshot}</div>`))
 
 const urls = [
   `<url><loc>${siteUrl}/</loc></url>`,

@@ -7,12 +7,11 @@
     "dev": "vite",
     "blog:thumbnail": "node scripts/create-blog-thumbnail.mjs",
     "blog:generate": "node scripts/generate-blog.mjs",
-    "build": "node scripts/generate-blog.mjs && vite build && node scripts/generate-blog-pages.mjs",
+    "build": "node scripts/generate-blog.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/generate-blog-pages.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
-    "@paper-design/shaders-react": "^0.0.82",
     "@vitejs/plugin-react": "^6.0.2",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
