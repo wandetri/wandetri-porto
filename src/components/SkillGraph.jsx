@@ -16,7 +16,6 @@ const colors = {
 const skills = [
   { id: 'effecthouse', label: 'Effect House', group: 'ar' },
   { id: 'glsl', label: 'GLSL shaders', group: 'web' },
-  { id: 'instagram', label: 'Instagram AR', group: 'ar' },
   { id: 'three', label: 'Three.js', group: 'web' },
   { id: 'capcut', label: 'CapCut VFX', group: 'ar' },
   { id: 'game', label: 'Game design', group: 'craft' },
@@ -26,8 +25,8 @@ const skills = [
 ]
 
 const links = [
-  ['effecthouse', 'glsl'], ['effecthouse', 'game'], ['effecthouse', 'youtube'], ['instagram', 'game'],
-  ['instagram', 'effecthouse'], ['capcut', 'motion'], ['motion', 'glsl'], ['glsl', 'three'],
+  ['effecthouse', 'glsl'], ['effecthouse', 'game'], ['effecthouse', 'youtube'],
+  ['capcut', 'motion'], ['motion', 'glsl'], ['glsl', 'three'],
   ['three', 'swiftui'], ['capcut', 'glsl'], ['youtube', 'three'], ['swiftui', 'game'],
 ]
 
