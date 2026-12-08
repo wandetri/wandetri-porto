@@ -49,6 +49,7 @@ function ProjectModal({ project, onClose }) {
             </div>
           )}
           {project.note && <p className="modal-note"><span>Note</span>{project.note}</p>}
+          {project.caseStudy && <a className="button button-secondary modal-case-link" href={`/blog/${project.caseStudy}/`}>Read the case study ↗</a>}
         </div>
       </div>
     </div>
