@@ -23,13 +23,19 @@ So before designing anything, I researched. I went through wikis and online reso
 
 ## The quiz
 
-![The Melt reaction puzzle, the reward screen converting Primogems into wishes, and the three-character wish result](/blog/images/genshin-elemental-quiz-screens.jpg "From reaction puzzle to wish result")
+The effect challenges users to guess in-game elemental reactions, in three steps.
 
-The effect challenges users to guess in-game elemental reactions:
+![The Melt reaction puzzle: a Cryo element being dragged into the empty slot beside Pyro, with 320 Primogems earned](/blog/images/genshin-quiz-melt.png "Solving the Melt reaction")
 
-- **Solve the reaction.** The screen names a reaction, such as _Melt_, with one element already in place. The player drags the missing element into the empty slot.
-- **Earn Primogems.** Correct answers add up, with the running total shown in the corner, just like in the game.
-- **Make a wish.** At the end, the Primogems turn into wishes, and the player's wish reveals three characters, a familiar Genshin moment re-created inside a TikTok camera.
+**Solve the reaction.** The screen names a reaction, such as _Melt_, with one element already in place. The player drags the missing element into the empty slot. Correct answers add up as Primogems, with the running total shown in the corner, just like in the game.
+
+![The reward card: 480 Primogems converted into 3 wishes, with a Wish x3 button](/blog/images/genshin-quiz-reward.png "Primogems become wishes")
+
+**Earn your wishes.** At the end of the quiz, the Primogems turn into wishes on a reward card styled after the game's own.
+
+![The wish result: three character cards with their element icons and star ratings](/blog/images/genshin-quiz-wish.png "The wish result")
+
+**Make a wish.** The player's wish reveals three characters, a familiar Genshin moment re-created inside a TikTok camera.
 
 ## Building it solo
 

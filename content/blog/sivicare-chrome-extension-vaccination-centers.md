@@ -27,14 +27,15 @@ The proper fix would have been an official integration between the two systems. 
 
 The administrators already did their work in Google Chrome, with both systems open in tabs. So instead of building a new system, I built a small layer on top of the ones they already used: a Chrome extension called **SiviCare**, written in JavaScript.
 
-![SiviCare's popup over the SIVICO-19 vaccination dashboard, and the SiviCare settings screen](/blog/images/sivicare-extension-screens.jpg "SiviCare inside the browser, and its settings")
-
 Its core feature was a **one-click smart data transfer**. Once a patient's data was in one system, the extension could carry it across to the other, so the administrator no longer had to read it from one screen and type it into the next.
 
-The screenshots show how that worked in practice:
+![The SiviCare popup open over the SIVICO-19 vaccination dashboard, showing the active account and the active participant's fields](/blog/images/sivicare-popup.png "SiviCare inside the browser")
 
-- The popup shows the **active account** and the **active participant**, with the fields that needed to move between systems, such as date of birth, gender, ticket number, phone number, address, temperature and blood pressure.
-- A settings screen stores the values that repeat across a whole session, such as the date of the second dose, the vaccine brand, the batch code and the standard observation notes, so they are entered once instead of for every patient.
+The popup shows the **active account** and the **active participant**, with the fields that needed to move between systems, such as date of birth, gender, ticket number, phone number, address, temperature and blood pressure.
+
+![The SiviCare settings screen with the second-dose date, vaccine brand, batch code and observation notes](/blog/images/sivicare-settings.png "SiviCare settings")
+
+A settings screen stores the values that repeat across a whole session, such as the date of the second dose, the vaccine brand, the batch code and the standard observation notes, so they are entered once instead of for every patient.
 
 Because SiviCare worked inside the browser, it needed **no official integration** and no changes to either system.
 
