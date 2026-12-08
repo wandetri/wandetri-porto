@@ -7,13 +7,6 @@ const totals = [
   { label: 'Likes', short: '156M', exact: '156,098,103' },
 ]
 
-const mostViewed = [
-  { name: 'Word Pyramid', views: '1.4B' },
-  { name: 'Taptap Kimetsu no Yaiba', views: '620.3M' },
-  { name: 'Cake Language', views: '284M' },
-  { name: 'Taptap One Piece', views: '182.4M' },
-]
-
 function EffectStats() {
   return (
     <div className="effect-stats">
@@ -25,14 +18,6 @@ function EffectStats() {
           </div>
         ))}
       </dl>
-      <div className="effect-stats-top">
-        <p className="eyebrow">Most viewed</p>
-        <ol>
-          {mostViewed.map((item) => (
-            <li key={item.name}><span>{item.name}</span><strong>{item.views} views</strong></li>
-          ))}
-        </ol>
-      </div>
       <p className="effect-stats-source">TikTok Effect House analytics, December 2026. Data updates every 24 hours and may differ from the TikTok app.</p>
     </div>
   )

@@ -19,7 +19,7 @@ function SelectedWork() {
         {cases.map((item) => (
           <a className="case-card" href={`/blog/${item.slug}/`} key={item.slug}>
             <span className="case-card-image">
-              <img src={item.article.header || item.article.cover} alt={item.article.headerAlt || item.article.coverAlt} loading="lazy" decoding="async" />
+              <img src={item.card || item.article.header || item.article.cover} alt={item.article.headerAlt || item.article.coverAlt} loading="lazy" decoding="async" />
             </span>
             <span className="case-card-meta">{item.medium}</span>
             <strong>{item.title}</strong>

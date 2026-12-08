@@ -4,8 +4,10 @@ slug: building-katase-ios-app-for-sekata
 date: 2026-06-22
 updated: 2026-06-22
 description: "How a recurring Sekata board-game problem became Katase, an iOS companion built with SwiftUI, SQLite, SwiftData, and AI-assisted development."
-cover: /blog/images/katase-sekata-ios-app.gif
-coverAlt: "Animated Katase product overview with Sekata cards, app architecture, and iOS interface"
+cover: /blog/images/katase-sekata-ios-app.png
+coverAlt: "Katase product overview with Sekata cards, app architecture, and iOS interface"
+header: /blog/images/katase-sekata-ios-app.webp
+headerAlt: "Animated Katase product overview with Sekata cards, app architecture, and iOS interface"
 tags: [SwiftUI, SQLite, AI Agent]
 author: "Wande Tricada"
 featured: true
@@ -25,7 +27,7 @@ That frustration became the starting point for Katase, an iOS companion designed
 
 I could not find a practical way to search for words using syllable fragments. A query such as “find words containing both `po` and `ka`” requires more than a standard dictionary lookup.
 
-![Animated word splitting process for Sekata syllable combinations](/blog/images/katase-word-split.gif "Word splitting process")
+![Animated word splitting process for Sekata syllable combinations](/blog/images/katase-word-split.webp "Word splitting process")
 
 KBBI search expects a complete word. General AI search adds extra steps and does not reliably return complete or verifiable data. What I needed was a system that understood both a dictionary and the physical constraints of the Sekata deck.
 
