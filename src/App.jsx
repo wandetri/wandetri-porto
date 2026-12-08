@@ -4,6 +4,7 @@ import BlogArticle from './components/BlogArticle'
 import BlogIndex from './components/BlogIndex'
 import CapCutVfxLibrary from './components/CapCutVfxLibrary'
 import Contact from './components/Contact'
+import EffectStats from './components/EffectStats'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
 import NotFound from './components/NotFound'
@@ -44,6 +45,7 @@ function Portfolio() {
             </div>
             <p>Quiz games, generators and character filters for fan communities and brand campaigns, including two challenge winners and paid campaigns for Tokopedia and TikTok Shop. Tap a card to watch it.</p>
           </div>
+          <EffectStats />
           <VideoGrid effects={effects} onSelect={setSelectedProject} />
         </section>
         <CapCutVfxLibrary />
