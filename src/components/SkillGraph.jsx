@@ -17,10 +17,10 @@ const skills = [
   { id: 'effecthouse', label: 'TikTok Effect', group: 'ar' },
   { id: 'glsl', label: 'Interactive App', group: 'web' },
   { id: 'capcut', label: 'Visual Effect', group: 'ar' },
-  { id: 'game', label: 'GAME DESIGN', group: 'craft' },
-  { id: 'youtube', label: 'Youtube Effect', group: 'ar' },
+  { id: 'game', label: 'Game design', group: 'craft' },
+  { id: 'youtube', label: 'YouTube Effect', group: 'ar' },
   { id: 'swiftui', label: 'iOS App', group: 'ios' },
-  { id: 'motion', label: 'MOTION', group: 'craft' },
+  { id: 'motion', label: 'Motion', group: 'craft' },
 ]
 
 const links = [
@@ -203,7 +203,7 @@ function SkillGraph({ pointer }) {
         const size = (phone ? 8.5 : 10) * (0.85 + s.scale * 0.2) * (isFocus ? 1.15 : 1)
         ctx.font = `500 ${size.toFixed(1)}px "DM Mono", ui-monospace, monospace`
         if ('letterSpacing' in ctx) ctx.letterSpacing = '0.08em'
-        const text = node.label
+        const text = node.label.toUpperCase()
         const offset = 10 + 4 * s.scale
         const right = s.x + offset + ctx.measureText(text).width < width - 8
         ctx.textAlign = right ? 'left' : 'right'
