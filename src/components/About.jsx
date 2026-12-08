@@ -1,31 +1,25 @@
-import GrainPanel from './GrainPanel'
-
-const platforms = [
-  { name: 'TikTok Effect House', icon: 'tiktok', role: 'Ambassador. Quiz games, generators and character filters.' },
-  { name: 'CapCut', icon: null, role: 'VFX Creator Program. Transitions, glitches and particle templates.' },
-  { name: 'YouTube Effect Maker', icon: 'youtube', role: 'Creator. Effects for YouTube Shorts.' },
+const credentials = [
+  ['01', 'TikTok Effect House Ambassador'],
+  ['02', 'CapCut VFX Creator'],
+  ['03', 'YouTube Effect Maker Creator'],
+  ['04', 'Winner of the TikTok Effect House × Genshin Impact Challenge'],
 ]
 
-// Three cards on the grid lines, each a grain panel holding the platform's real mark (CapCut has no
-// mark in the permitted icon sets, so its name is set in type: icons.md).
 function About() {
   return (
-    <section className="section" id="platforms" aria-labelledby="platforms-h">
-      <div className="wrap">
-        <div className="section-head">
-          <h2 id="platforms-h">Effects for TikTok, CapCut and YouTube</h2>
-          <p>Wande Tricada builds interactive effects as a TikTok Effect House Ambassador and publishes VFX in the CapCut VFX Creator Program.</p>
-        </div>
-        <div className="grid platforms">
-          {platforms.map((platform, index) => (
-            <div className="card span-4 m-nolift" key={platform.name}>
-              <h3>{platform.name}</h3>
-              <p>{platform.role}</p>
-              <GrainPanel seed={27 + index * 11}>
-                {platform.icon
-                  ? <img loading="lazy" className="ic platforms__icon" data-icon={platform.icon} src={`assets/icons/${platform.icon}.svg`} alt={platform.name} width="72" height="72" />
-                  : <span className="platforms__word" role="img" aria-label="CapCut">CapCut</span>}
-              </GrainPanel>
+    <section className="section about" id="about">
+      <div className="about-title">
+        <p className="eyebrow">About</p>
+        <h2>Playful ideas.<br /><em>Crafted in real time.</em></h2>
+      </div>
+      <div className="about-copy">
+        <p className="about-lead">Wande Tricada is an Interactive AR & VFX Creator creating playful, visual, and shareable AR effects for TikTok Effect House, YouTube Effect Maker, and CapCut.</p>
+        <p>His work combines interaction design, game mechanics, real-time effects, motion graphics, and social experiences to create engaging and memorable AR interactions.</p>
+        <div className="credential-list">
+          {credentials.map(([number, label]) => (
+            <div className="credential" key={label}>
+              <span>{number}</span>
+              <strong>{label}</strong>
             </div>
           ))}
         </div>

@@ -2,8 +2,3 @@ node_modules
 dist
 .DS_Store
 *.local
-dist-ssr
-shots
-.taste-skill/chrome-*
-.taste-skill/gate
-.taste-skill/consistency.txt

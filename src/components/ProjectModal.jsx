@@ -1,34 +1,57 @@
 import { useEffect, useRef } from 'react'
+import EffectBadge from './EffectBadge'
+import MediaVideo from './MediaVideo'
 
-// The full clip with its details, on demand: a native <dialog> (focus held inside, Esc closes, focus returns).
 function ProjectModal({ project, onClose }) {
-  const dialogRef = useRef(null)
+  const closeRef = useRef(null)
 
   useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (project && !dialog.open) dialog.showModal()
-    if (!project && dialog.open) dialog.close()
-  }, [project])
+    if (!project) return undefined
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [project, onClose])
+
+  if (!project) return null
 
   return (
-    <dialog ref={dialogRef} className="clip" aria-labelledby="clip-h" onClose={onClose} onClick={(event) => event.target === event.currentTarget && onClose()}>
-      {project && (
-        <div className="clip__in">
-          <div className="frame frame--photo clip__frame">
-            <video className="frame__img" src={project.video} poster={project.poster} controls autoPlay muted loop playsInline />
-          </div>
-          <div className="clip__text">
-            <p className="t-label muted">{project.platform}</p>
-            <h2 id="clip-h">{project.title}</h2>
-            <p>{project.description}</p>
-            {project.badgeDetail && <p>{project.badgeDetail}.</p>}
-            {project.note && <p className="muted">{project.note}</p>}
-            <button className="btn btn--secondary" type="button" onClick={onClose}>Close the clip</button>
-          </div>
+    <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-title">
+      <button ref={closeRef} className="modal-close" type="button" onClick={onClose}>Close ×</button>
+      <div className="modal-layout">
+        <div className="modal-film">
+          <MediaVideo src={project.video} poster={project.poster} className="modal-video" eager />
         </div>
-      )}
-    </dialog>
+        <div className="modal-copy">
+          <p className="eyebrow">{project.platform} · Community Interactive Work</p>
+          <h2 id="project-title">{project.title}</h2>
+          <p className="modal-intro">{project.description}</p>
+          <div className="modal-tag-list" aria-label="Project tags">
+            {project.tags.map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
+          {project.badgeType && (
+            <div className="modal-recognition">
+              <EffectBadge
+                type={project.badgeType}
+                label={project.badgeLabel}
+                detail={project.badgeDetail}
+                expanded
+              />
+            </div>
+          )}
+          {project.note && <p className="modal-note"><span>Note</span>{project.note}</p>}
+        </div>
+      </div>
+    </div>
   )
 }
 

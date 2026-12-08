@@ -1,17 +1,12 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { pathToFileURL } from 'node:url'
 import { loadArticles } from './blog-content.mjs'
 
 const root = process.cwd()
 const dist = join(root, 'dist')
 const siteUrl = 'https://wandetri.com'
 const articles = await loadArticles(root)
-const homeHtml = await readFile(join(dist, 'index.html'), 'utf8')
-// Blog pages add their own canonical/social tags, so drop the homepage-only block.
-const template = homeHtml
-  .replace(/\s*<!-- home-meta:start -->[\s\S]*?<!-- home-meta:end -->/, '')
-  .replace(/\s*<!-- kit-head:start[\s\S]*?<!-- kit-head:end -->/, '')
+const template = await readFile(join(dist, 'index.html'), 'utf8')
 
 const escapeAttribute = (value) => String(value)
   .replaceAll('&', '&amp;')
@@ -105,14 +100,6 @@ for (const article of articles) {
     },
   }))
 }
-
-// Static snapshot of the homepage so crawlers and link previews see real content
-// before JavaScript runs. React replaces it on load (see src/main.jsx).
-const { renderHome } = await import(pathToFileURL(join(root, 'dist-ssr', 'entry-server.js')).href)
-const homeSnapshot = renderHome()
-await writeFile(join(dist, 'index.html'), homeHtml
-  .replace(/\s*<!-- blog-head:start -->[\s\S]*?<!-- blog-head:end -->/, '')
-  .replace('<div id="root"></div>', `<div id="root" data-prerendered="home">${homeSnapshot}</div>`))
 
 const urls = [
   `<url><loc>${siteUrl}/</loc></url>`,

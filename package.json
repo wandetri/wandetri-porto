@@ -7,17 +7,17 @@
     "dev": "vite",
     "blog:thumbnail": "node scripts/create-blog-thumbnail.mjs",
     "blog:generate": "node scripts/generate-blog.mjs",
-    "build": "node scripts/generate-blog.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/generate-blog-pages.mjs",
+    "build": "node scripts/generate-blog.mjs && vite build && node scripts/generate-blog-pages.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^6.0.2",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "vite": "^8.0.16"
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
   },
   "devDependencies": {
-    "gh-pages": "^6.3.0"
+    "gh-pages": "latest"
   }
 }
