@@ -29,11 +29,11 @@ The administrators already did their work in Google Chrome, with both systems op
 
 Its core feature was a **one-click smart data transfer**. Once a patient's data was in one system, the extension could carry it across to the other, so the administrator no longer had to read it from one screen and type it into the next.
 
-![The SiviCare popup open over the SIVICO-19 vaccination dashboard, showing the active account and the active participant's fields](/blog/images/sivicare-popup.png "SiviCare inside the browser")
+![The SiviCare popup open over the SIVICO-19 vaccination dashboard, showing the active account and the active participant's fields](/blog/images/sivicare-popup.webp "SiviCare inside the browser")
 
 The popup shows the **active account** and the **active participant**, with the fields that needed to move between systems, such as date of birth, gender, ticket number, phone number, address, temperature and blood pressure.
 
-![The SiviCare settings screen with the second-dose date, vaccine brand, batch code and observation notes](/blog/images/sivicare-settings.png "SiviCare settings")
+![The SiviCare settings screen with the second-dose date, vaccine brand, batch code and observation notes](/blog/images/sivicare-settings.webp "SiviCare settings")
 
 A settings screen stores the values that repeat across a whole session, such as the date of the second dose, the vaccine brand, the batch code and the standard observation notes, so they are entered once instead of for every patient.
 

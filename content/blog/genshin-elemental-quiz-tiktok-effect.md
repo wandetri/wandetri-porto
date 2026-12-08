@@ -25,15 +25,27 @@ So before designing anything, I researched. I went through wikis and online reso
 
 The effect challenges users to guess in-game elemental reactions, in three steps.
 
-![The Melt reaction puzzle: a Cryo element being dragged into the empty slot beside Pyro, with 320 Primogems earned](/blog/images/genshin-quiz-melt.png "Solving the Melt reaction")
+![The Elemental Reaction Quiz title screen: the player's face in the centre, ringed by the seven element icons, above a Play button](/blog/images/genshin-quiz-title.webp "The title screen")
+
+It opens on a title screen in the game's style: the player's face in the centre, ringed by the seven elements, with one **Play** button.
+
+![The Melt reaction puzzle: a Cryo element being dragged into the empty slot beside Pyro, with 320 Primogems earned](/blog/images/genshin-quiz-melt.webp "Solving the Melt reaction")
 
 **Solve the reaction.** The screen names a reaction, such as _Melt_, with one element already in place. The player drags the missing element into the empty slot. Correct answers add up as Primogems, with the running total shown in the corner, just like in the game.
 
-![The reward card: 480 Primogems converted into 3 wishes, with a Wish x3 button](/blog/images/genshin-quiz-reward.png "Primogems become wishes")
+![The Crystallize round: two empty slots and four elements to choose from, with the Primogem counter at 0](/blog/images/genshin-quiz-crystallize.webp "A Crystallize round")
+
+Other rounds leave both slots empty. For _Crystallize_, the player has to pick both elements from the four on offer.
+
+![The reward card: 480 Primogems converted into 3 wishes, with a Wish x3 button](/blog/images/genshin-quiz-reward.webp "Primogems become wishes")
 
 **Earn your wishes.** At the end of the quiz, the Primogems turn into wishes on a reward card styled after the game's own.
 
-![The wish result: three character cards with their element icons and star ratings](/blog/images/genshin-quiz-wish.png "The wish result")
+![The moment before the wish result, with the TikTok caption "Pertama dapat apa nih ya?!"](/blog/images/genshin-quiz-reveal.webp "Waiting for the first wish")
+
+Then comes a short pause before the result, the same build-up players know from the game. In my own video I captioned it _"Pertama dapat apa nih ya?!"_: what will I get first?
+
+![The wish result: three character cards with their element icons and star ratings](/blog/images/genshin-quiz-wish.webp "The wish result")
 
 **Make a wish.** The player's wish reveals three characters, a familiar Genshin moment re-created inside a TikTok camera.
 
