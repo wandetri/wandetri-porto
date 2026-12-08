@@ -5,7 +5,7 @@ date: 2026-12-08
 updated: 2026-12-08
 description: "How I turned a feedback form into a live 3D garden for GeoWise: visitors scan a QR code, leave a note, and watch it grow into a tree on the big screen in real time."
 cover: /blog/images/geowise-feedback-garden-cover.jpg
-header: /blog/images/geowise-feedback-garden-header.gif
+header: /blog/images/geowise-feedback-garden-header.webp
 headerAlt: "Animated GeoWise Feedback Garden with a glowing tree and its feedback message"
 coverAlt: "The GeoWise Feedback Garden: a newly grown palm glowing next to the message it came from, with 101 voices planted"
 tags: [Three.js, Supabase, Interactive Web]
