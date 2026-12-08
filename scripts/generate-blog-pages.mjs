@@ -16,6 +16,7 @@ const escapeAttribute = (value) => String(value)
 
 function buildPage({ title, description, url, image, imageAlt, type = 'website', published, updated, author, assetPrefix, jsonLd, staticContent = '' }) {
   let html = template
+    .replace(/\s*<!-- home-only[\s\S]*?<!-- \/home-only -->/, '')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttribute(title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${escapeAttribute(description)}" />`)
     .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${escapeAttribute(title)}" />`)
