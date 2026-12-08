@@ -1,8 +1,10 @@
 const credentials = [
-  ['01', 'TikTok Effect House Ambassador'],
-  ['02', 'CapCut VFX Creator'],
-  ['03', 'YouTube Effect Maker Creator'],
-  ['04', 'Winner of the TikTok Effect House × Genshin Impact Challenge'],
+  ['01', 'Apple Developer Academy, Cohort 2026'],
+  ['02', 'TikTok Effect House Ambassador'],
+  ['03', '1st place, TikTok Effect House × Genshin Impact Challenge'],
+  ['04', '2nd place, Honkai: Star Rail Effect Challenge'],
+  ['05', 'CapCut VFX Creator'],
+  ['06', 'YouTube Effect Maker Creator'],
 ]
 
 function About() {
@@ -10,11 +12,11 @@ function About() {
     <section className="section about" id="about">
       <div className="about-title">
         <p className="eyebrow">About</p>
-        <h2>Playful ideas.<br /><em>Crafted in real time.</em></h2>
+        <h2>Playful ideas.<br /><em>Real problems.</em></h2>
       </div>
       <div className="about-copy">
-        <p className="about-lead">Wande Tricada is an Interactive AR & VFX Creator creating playful, visual, and shareable AR effects for TikTok Effect House, YouTube Effect Maker, and CapCut.</p>
-        <p>His work combines interaction design, game mechanics, real-time effects, motion graphics, and social experiences to create engaging and memorable AR interactions.</p>
+        <p className="about-lead">Wande Tricada builds interactive experiences that make things playful or clear: AR games people play in their camera, websites that make complex topics easy to explore, and tools that remove everyday friction.</p>
+        <p>His work spans TikTok Effect House, Instagram AR, CapCut, YouTube Effect Maker, the web and iOS. It ranges from campaign games for Tokopedia and TikTok Shop to interactive websites like GeoWise, a browser tool that made COVID-19 vaccination centers faster, and Katase, an iOS companion for a board game. The common thread: meet people where they already are, and make the experience worth sharing.</p>
         <div className="credential-list">
           {credentials.map(([number, label]) => (
             <div className="credential" key={label}>

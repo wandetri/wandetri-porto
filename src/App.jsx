@@ -8,6 +8,7 @@ import Footer from './components/Footer'
 import Hero from './components/Hero'
 import NotFound from './components/NotFound'
 import ProjectModal from './components/ProjectModal'
+import SelectedWork from './components/SelectedWork'
 import VideoGrid from './components/VideoGrid'
 import { effects } from './data/effects'
 import { blogArticles } from './generated/blogArticles'
@@ -23,7 +24,8 @@ function Portfolio() {
           <span>wandetri</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#works">Works</a>
+          <a href="#work">Work</a>
+          <a href="#works">Effects</a>
           <a href="#capcut-library">CapCut VFX</a>
           <a href="#about">About</a>
           <a className="nav-blog" href="/blog/">Blog</a>
@@ -33,13 +35,14 @@ function Portfolio() {
 
       <main>
         <Hero />
+        <SelectedWork />
         <section className="section works-section" id="works">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">TikTok Effects · Community Interactive Works · 8 Selected Effects</p>
-              <h2>Interactive Effects Showcase</h2>
+              <p className="eyebrow">TikTok Effect House · {effects.length} effects</p>
+              <h2>TikTok Effects</h2>
             </div>
-            <p>8 community-facing interactive effects designed for TikTok, blending gameplay, storytelling, visual effects, and social sharing experiences.</p>
+            <p>Quiz games, generators and character filters for fan communities and brand campaigns, including two challenge winners and paid campaigns for Tokopedia and TikTok Shop. Tap a card to watch it.</p>
           </div>
           <VideoGrid effects={effects} onSelect={setSelectedProject} />
         </section>

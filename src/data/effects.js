@@ -15,6 +15,7 @@ export const effects = [
   {
     id: 2,
     title: 'Genshin Reaction Quiz',
+    caseStudy: 'genshin-elemental-quiz-tiktok-effect',
     platform: 'TikTok Effect',
     description: 'Choose the correct element to trigger powerful reactions.',
     tags: ['Quiz Game', 'Element Reaction', 'Interactive'],
