@@ -204,6 +204,7 @@ export async function loadArticles(root = process.cwd()) {
       updated: attributes.updated || attributes.date,
       description: attributes.description,
       cover: attributes.cover,
+      ...(attributes.header && { header: attributes.header, headerAlt: attributes.headerAlt || attributes.title }),
       coverAlt: attributes.coverAlt || attributes.title,
       tags: Array.isArray(attributes.tags) ? attributes.tags : [],
       author: attributes.author || 'Wande Tricada',

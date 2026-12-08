@@ -5,6 +5,8 @@ date: 2026-12-08
 updated: 2026-12-08
 description: "Designing an Instagram AR treasure hunt for Hakordia 2022 in Surabaya: hidden markers, Javanese 'small acts of corruption', and a booth that won 2nd place."
 cover: /blog/images/berantas-korupsi-cover.jpg
+header: /blog/images/berantas-korupsi-header.gif
+headerAlt: "Animated Berantas Korupsi exhibition footage alongside the Instagram AR camera view"
 coverAlt: "The Berantas Korupsi poster with its QR code, visitors scanning red AR markers with their phones, and the in-game Berantas button"
 tags: [Instagram AR, Game Design, Events]
 author: "Wande Tricada"

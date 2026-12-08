@@ -31,7 +31,7 @@ function BlogIndex({ articles }) {
           {articles.map((article, index) => (
             <article className="blog-card" key={article.slug}>
               <a className="blog-card-image" href={`/blog/${article.slug}/`} aria-label={`Read ${article.title}`}>
-                <img src={article.cover} alt={article.coverAlt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                <img src={article.header || article.cover} alt={article.headerAlt || article.coverAlt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
               </a>
               <div className="blog-card-copy">
                 <div className="blog-card-meta">

@@ -38,7 +38,7 @@ function BlogArticle({ article }) {
             <div className="blog-tags">{article.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </header>
           <figure className="article-cover">
-            <img src={article.cover} alt={article.coverAlt} fetchPriority="high" />
+            <img src={article.header || article.cover} alt={article.headerAlt || article.coverAlt} fetchPriority="high" />
           </figure>
           <div className="article-layout">
             <aside className="article-share" aria-label="Share article">
