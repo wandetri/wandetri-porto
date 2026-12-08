@@ -62,6 +62,7 @@ nav a:hover { color: white; }
 
 .effect-stats { margin: -16px 0 64px; }
 .effect-stats-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.capcut-stats-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .effect-stats-totals div { display: flex; flex-direction: column-reverse; gap: 12px; padding: 28px 24px 26px; border-left: 1px solid var(--line); }
 .effect-stats-totals div:first-child { padding-left: 0; border-left: 0; }
 .effect-stats-totals dt { color: #9b9994; font: 500 10px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
