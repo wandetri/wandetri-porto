@@ -7,7 +7,7 @@ export const blogArticles = [
     "updated": "2026-12-08",
     "description": "Designing an Instagram AR treasure hunt for Hakordia 2022 in Surabaya: hidden markers, Javanese 'small acts of corruption', and a booth that won 2nd place.",
     "cover": "/blog/images/berantas-korupsi-cover.jpg",
-    "header": "/blog/images/berantas-korupsi-header.gif",
+    "header": "/blog/images/berantas-korupsi-header.webp",
     "headerAlt": "Animated Berantas Korupsi exhibition footage alongside the Instagram AR camera view",
     "coverAlt": "The Berantas Korupsi poster with its QR code, visitors scanning red AR markers with their phones, and the in-game Berantas button",
     "tags": [
@@ -27,7 +27,7 @@ export const blogArticles = [
     "updated": "2026-12-08",
     "description": "How I built the Genshin Elemental Quiz, a TikTok effect that won 1st place worldwide in the Effect House x Genshin Impact challenge, without ever having played the game.",
     "cover": "/blog/images/genshin-elemental-quiz-cover.jpg",
-    "header": "/blog/images/genshin-elemental-quiz-header.gif",
+    "header": "/blog/images/genshin-elemental-quiz-header.webp",
     "headerAlt": "Animated Genshin Elemental Quiz demo showing the reaction puzzle, title screen, and wish sequence",
     "coverAlt": "Three screens of the Genshin Elemental Quiz TikTok effect: the Melt reaction puzzle, the reward screen and the wish result",
     "tags": [
@@ -47,7 +47,7 @@ export const blogArticles = [
     "updated": "2026-12-08",
     "description": "How I turned a feedback form into a live 3D garden for GeoWise: visitors scan a QR code, leave a note, and watch it grow into a tree on the big screen in real time.",
     "cover": "/blog/images/geowise-feedback-garden-cover.jpg",
-    "header": "/blog/images/geowise-feedback-garden-header.gif",
+    "header": "/blog/images/geowise-feedback-garden-header.webp",
     "headerAlt": "Animated GeoWise Feedback Garden with a glowing tree and its feedback message",
     "coverAlt": "The GeoWise Feedback Garden: a newly grown palm glowing next to the message it came from, with 101 voices planted",
     "tags": [

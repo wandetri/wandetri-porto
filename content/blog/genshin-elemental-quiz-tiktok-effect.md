@@ -5,7 +5,7 @@ date: 2026-12-08
 updated: 2026-12-08
 description: "How I built the Genshin Elemental Quiz, a TikTok effect that won 1st place worldwide in the Effect House x Genshin Impact challenge, without ever having played the game."
 cover: /blog/images/genshin-elemental-quiz-cover.jpg
-header: /blog/images/genshin-elemental-quiz-header.gif
+header: /blog/images/genshin-elemental-quiz-header.webp
 headerAlt: "Animated Genshin Elemental Quiz demo showing the reaction puzzle, title screen, and wish sequence"
 coverAlt: "Three screens of the Genshin Elemental Quiz TikTok effect: the Melt reaction puzzle, the reward screen and the wish result"
 tags: [TikTok Effect House, AR Game, Genshin Impact]
