@@ -25,9 +25,9 @@ Even when nobody is giving feedback, the screen never stands still. The camera d
 
 ## Leaving feedback takes a phone and a minute
 
-![A visitor scans the QR code on the big screen and types their feedback on their phone](/blog/images/geowise-feedback-phone.webp "Planting a note from a phone")
+![A visitor submits feedback on their phone, then looks up at the big screen as their new tree grows in the garden](/blog/images/geowise-feedback-phone.webp "From the phone to the big screen")
 
-Visitors scan the QR code from the screen and the form opens on their phone. No app, no account.
+Visitors scan the QR code from the screen and the form opens on their phone. No app, no account. A few seconds after they submit, they can look up and see their own tree growing on the big screen.
 
 ![The GeoWise feedback form: a 1 to 5 rating, a feedback box, a name field with an option to stay anonymous, a Plant it button and a preview of a growing tree](/blog/images/geowise-feedback-form.webp "The feedback form")
 
