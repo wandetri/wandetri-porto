@@ -13,10 +13,10 @@ export const caseStudies = [
     outcome: 'An AR treasure hunt for Anti-Corruption Day in Surabaya. The booth won 2nd place for best exhibition stand.',
   },
   {
-    slug: 'sivicare-chrome-extension-vaccination-centers',
-    title: 'SiviCare',
-    medium: 'Chrome extension · 2021',
-    outcome: 'Made Central Java vaccination centers more than 4x faster by removing double data entry.',
+    slug: 'geowise-feedback-garden',
+    title: 'GeoWise Feedback Garden',
+    medium: 'Interactive web · 2026',
+    outcome: 'A live 3D garden where every piece of feedback grows its own tree on the big screen. It passed 100 voices planted.',
   },
   {
     slug: 'building-katase-ios-app-for-sekata',
