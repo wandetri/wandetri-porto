@@ -23,7 +23,7 @@ function buildPage({ title, description, url, image, imageAlt, type = 'website',
     .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${escapeAttribute(description)}" />`)
     .replace(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${type}" />`)
     .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`)
-    .replace(/(["'])\.\/assets\//g, `$1${assetPrefix}assets/`)
+    .replace(/(["'])\.\/(assets\/|favicon\.svg|apple-touch-icon\.png)/g, `$1${assetPrefix}$2`)
 
   const social = [
     `<link rel="canonical" href="${url}" />`,
