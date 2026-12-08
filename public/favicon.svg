@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="31" fill="#08080d"/>
+  <circle cx="32" cy="32" r="27" fill="none" stroke="#f2f0ec" stroke-opacity=".55" stroke-width="2.5"/>
+  <text x="32" y="33" fill="#f2f0ec" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="600" text-anchor="middle" dominant-baseline="middle">w</text>
+</svg>
