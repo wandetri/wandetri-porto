@@ -168,7 +168,7 @@ footer > a:last-child { font: 500 9px 'DM Mono', monospace; text-transform: uppe
 .article-body blockquote { margin: 50px 0; padding: 8px 0 8px 30px; color: #e0ddd7; border-left: 2px solid #598fa1; font-size: 24px; line-height: 1.55; letter-spacing: -.025em; }
 .article-body hr { margin: 70px 0; border: 0; border-top: 1px solid var(--line); }
 .article-body figure { margin: 55px 0; }
-.article-body figure img { display: block; width: 100%; border: 1px solid rgba(255,255,255,.1); }
+.article-body figure img { display: block; width: auto; min-width: min(100%, 320px); min-height: 200px; max-width: 100%; max-height: min(85vh, 760px); margin-inline: auto; object-fit: contain; border: 1px solid rgba(255,255,255,.1); }
 .code-block { position: relative; margin: 42px 0; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #0b0e11; }
 .code-block > span { display: block; padding: 10px 16px; color: #777d82; border-bottom: 1px solid rgba(255,255,255,.09); font: 500 8px 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
 .code-block pre { margin: 0; padding: 24px; overflow-x: auto; }
